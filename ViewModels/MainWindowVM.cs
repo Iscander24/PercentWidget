@@ -21,10 +21,9 @@ namespace PercentWidget.ViewModels
         
         private DateTime _endDateTime = new DateTime(_now.Year, 12, 31, 23, 59, 59);
 
-        public TimeSpan timeLeft;
-
         private DispatcherTimer _timer;
 
+        private int _daysInYear = DateTime.IsLeapYear(DateTime.Now.Year) ? 366 : 365;
 
 
 
@@ -35,11 +34,12 @@ namespace PercentWidget.ViewModels
             { 
                 _currentDateTime = value;
                 OnPropertyChanged(nameof(CurrentDateTime));
+                RemainTimePercent();
             } 
         }
         private DateTime _currentDateTime;
 
-        public float PercentDateTime
+        public decimal PercentDateTime
         {
             get => _percentDateTime;
             set
@@ -49,21 +49,25 @@ namespace PercentWidget.ViewModels
             }
         }
 
-        private float _percentDateTime;
+        private decimal _percentDateTime;
 
 
-        private float DateTimeTransfer()
+        private decimal DateTimeTransfer()
         {
             TimeSpan remainTime = _endDateTime - DateTime.Now;
 
-            float remainHours = (float)remainTime.TotalHours;
+            decimal remainHours = (decimal)remainTime.TotalHours;
 
             return remainHours;
         }
 
-        private float RemainTimePercent()
+        private void RemainTimePercent()
         {
+            decimal remainHours = DateTimeTransfer();
 
+            decimal percentRemain = (remainHours / (24 * _daysInYear)) * 100;
+
+            PercentDateTime = percentRemain;
         }
 
         private void StartTimer()

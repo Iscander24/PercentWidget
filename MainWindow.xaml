@@ -16,6 +16,6 @@
         </Grid.ColumnDefinitions>
         <TextBlock Text="{Binding CurrentDateTime}" Foreground="Gold" FontSize="11" 
                    Margin="10, 20, 20, 1"/>
-        <TextBlock Text="{Binding PercentDateTime, StringFormat={}{0}%}" Grid.Column="1"/>
+        <TextBlock Text="{Binding PercentDateTime, StringFormat={}{0:F6}%}" Foreground="Gold" Margin="1, 20, 20, 10" Grid.Column="1"/>
     </Grid>
 </Window>
